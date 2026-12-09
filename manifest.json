@@ -1,12 +1,17 @@
 {
-  "manifestFormat": 1,
-  "version": 1,
-  "revertToShipped": true,
-  "config": {
-    "enablePullToRefresh": false,
-    "enableRateApp": false,
-    "contactEmail": "darunnajahsemen@gmail.com",
-    "contactPhone": "+6287712151351",
-    "aboutUs": "Dukung kami dengan memberi saran serta masukan yang membangun."
-  }
+    "short_name": "Darun Najah Apps",
+    "name": "Darun Najah Apps - Panduan Amaliyah & Wirid PPDN",
+    "icon": [
+        {
+            "src": "logo.png",
+            "type": "image/png",
+            "sizes": "512x512",
+            "purpose": "any maskable"
+        }
+    ],
+    "start_url": "./index.html",
+    "background_color": "#f4f7f6",
+    "theme_color": "#1a5632",
+    "display": "standalone",
+    "orientation": "potrait"
 }
