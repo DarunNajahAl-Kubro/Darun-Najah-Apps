@@ -1,4 +1,4 @@
-const NAMA_CACHE = "darun-najah-v1.1";
+const NAMA_CACHE = "darun-najah-v1.1.1";
 
 // Daftar seluruh file inti dan bacaan yang wajib tersimpan offline
 const DAFTAR_ASET = [
