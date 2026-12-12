@@ -586,7 +586,7 @@ footer a {
    5. GAYA HALAMAN ISI BACAAN (TETAP UTUH UNTUK FOLDER bacaan/, quran/, dll)
 ========================================== */
 main {
-  max-width: 680px;
+  max-width: 480px;
   margin: 0 auto;
   padding: 6px 18px 40px;
 }
@@ -597,7 +597,7 @@ main {
   z-index: 100;
   background-color: var(--primary);
   border-bottom: 1px solid var(--border);
-  max-width: 680px;
+  max-width: 480px;
   margin: 0 auto;
   padding: 12px 18px;
   display: flex;
@@ -697,4 +697,77 @@ main {
   font-size: 0.88rem;
   color: var(--muted);
   margin-top: 6px;
+}
+/* ==========================================
+   6. KOMPONEN HALAMAN PROFIL PONDOK
+========================================== */
+.profil-judul {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.profil-teks {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.profil-teks:last-child {
+  margin-bottom: 0;
+}
+
+.profil-kutipan {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.profil-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profil-item {
+  background: var(--soft);
+  border-left: 3px solid var(--primary);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.profil-item strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.profil-item span {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.btn-sekunder {
+  background: var(--soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-sosmed-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn-sosmed {
+  margin-top: 0;
+  background: var(--primary-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
 }
