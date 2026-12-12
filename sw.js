@@ -1,11 +1,12 @@
-const NAMA_CACHE = "darun-najah-v1.1.1";
+// GANTI SEMUA VERSI FILE SEBELUM DI UP
+const NAMA_CACHE = "darun-najah-v1.1.2";
 
 // Daftar seluruh file inti dan bacaan yang wajib tersimpan offline
 const DAFTAR_ASET = [
   "./",
   "./index.html",
-  "./style.css",
-  "./script.js",
+  "./style.css?v1.1.2",
+  "./script.js?v1.1.2",
   "./manifest.json",
   "./logo.png",
   "./bacaan/istighosah.html",
@@ -58,7 +59,7 @@ self.addEventListener("activate", (event) => {
 // 3. Tahap Fetch: Ambil dari cache dulu (Offline-First), kalau belum ada baru ambil dari internet
 self.addEventListener("fetch", (event) => {
   event.respondWith(
-    caches.match(event.request).then((responCache) => {
+    caches.match(event.request, { ignoreSearch: true }).then((responCache) => {
       if (responCache) {
         return responCache;
       }
