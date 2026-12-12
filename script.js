@@ -388,3 +388,14 @@ if (tombolPerbesar) {
     }
   });
 }
+// ==========================================
+// 8. REGISTRASI SERVICE WORKER (MODE OFFLINE)
+// ==========================================
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./sw.js")
+      .then(() => console.log("Mode offline Darun Najah aktif."))
+      .catch((err) => console.error("Gagal memuat Service Worker:", err));
+  });
+}
