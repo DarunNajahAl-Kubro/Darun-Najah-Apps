@@ -532,9 +532,11 @@ if (adaKontenBacaan) {
       <span>Tasbih Digital</span>
       <button type="button" class="tasbih-tutup" id="tutupTasbih" title="Perkecil">✕</button>
     </div>
-    <div class="tasbih-angka" id="layarAngkaTasbih">${hitunganTasbih}</div>
-    <div class="tasbih-target" id="layarTargetTasbih">Target: ${targetTasbih === 0 ? "Bebas" : targetTasbih + "x"}</div>
-    <button type="button" class="tasbih-btn-hitung" id="btnTambahTasbih">+1 Dzikir</button>
+    <button type="button" class="tasbih-layar-tombol" id="btnTambahTasbih">
+      <span class="tasbih-angka" id="layarAngkaTasbih">${hitunganTasbih}</span>
+      <span class="tasbih-target" id="layarTargetTasbih">${targetTasbih === 0 ? "Target: Bebas" : "Target: " + hitunganTasbih + " / " + targetTasbih}</span>
+      <span class="tasbih-hint">Ketuk angka untuk +1</span>
+    </button>
     <div class="tasbih-footer">
       <button type="button" id="btnGantiTarget">Target: ${targetTasbih === 0 ? "∞" : targetTasbih}</button>
       <button type="button" id="btnResetTasbih">Reset</button>
