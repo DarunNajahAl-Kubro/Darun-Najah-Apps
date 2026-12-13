@@ -229,6 +229,74 @@ function ambilTanggalHijriah(tanggal) {
   return "1448 H";
 }
 
+const KOORDINAT_PONDOK = {
+  lintang: -7.827449,
+  bujur: 111.972897,
+  zonaWaktu: 7
+};
+
+let tanggalJadwalTerakhir = "";
+let cacheJadwalHariIni = [];
+
+function hitungJadwalSholatKediri(tanggal) {
+  const rad = Math.PI / 180;
+  const deg = 180 / Math.PI;
+  
+  let tahun = tanggal.getFullYear();
+  let bulan = tanggal.getMonth() + 1;
+  const hari = tanggal.getDate();
+
+  if (bulan <= 2) {
+    tahun -= 1;
+    bulan += 12;
+  }
+  const a = Math.floor(tahun / 100);
+  const b = 2 - a + Math.floor(a / 4);
+  const jd = Math.floor(365.25 * (tahun + 4716)) + Math.floor(30.6001 * (bulan + 1)) + hari + b - 1524.5;
+
+  const d = jd - 2451545.0;
+  const g = (((357.529 + 0.98560028 * d) % 360) + 360) % 360;
+  const q = (((280.459 + 0.98564736 * d) % 360) + 360) % 360;
+  const l = (((q + 1.915 * Math.sin(g * rad) + 0.020 * Math.sin(2 * g * rad)) % 360) + 360) % 360;
+  const e = 23.439 - 0.00000036 * d;
+
+  const ra = (Math.atan2(Math.cos(e * rad) * Math.sin(l * rad), Math.cos(l * rad)) * deg) / 15;
+  const deklinasi = Math.asin(Math.sin(e * rad) * Math.sin(l * rad)) * deg;
+
+  let eqt = (q / 15) - (((ra % 24) + 24) % 24);
+  if (eqt > 12) eqt -= 24;
+  if (eqt < -12) eqt += 24;
+
+  const dzuhurDesimal = 12 + KOORDINAT_PONDOK.zonaWaktu - (KOORDINAT_PONDOK.bujur / 15) - eqt;
+
+  function selisihSudut(sudut) {
+    const cosH =
+      (Math.sin(sudut * rad) - Math.sin(KOORDINAT_PONDOK.lintang * rad) * Math.sin(deklinasi * rad)) /
+      (Math.cos(KOORDINAT_PONDOK.lintang * rad) * Math.cos(deklinasi * rad));
+    return (Math.acos(Math.min(1, Math.max(-1, cosH))) * deg) / 15;
+  }
+
+  const bedaLintang = Math.abs(KOORDINAT_PONDOK.lintang - deklinasi);
+  const sudutAshar = Math.atan(1 / (1 + Math.tan(bedaLintang * rad))) * deg;
+
+  const waktuDesimal = [
+    { nama: "Subuh", nilai: dzuhurDesimal - selisihSudut(-20) },
+    { nama: "Dzuhur", nilai: dzuhurDesimal },
+    { nama: "Ashar", nilai: dzuhurDesimal + selisihSudut(sudutAshar) },
+    { nama: "Maghrib", nilai: dzuhurDesimal + selisihSudut(-0.833) },
+    { nama: "Isya", nilai: dzuhurDesimal + selisihSudut(-18) }
+  ];
+
+  return waktuDesimal.map((item) => {
+    const totalMenit = Math.round(item.nilai * 60);
+    return {
+      nama: item.nama,
+      jam: Math.floor(totalMenit / 60) % 24,
+      menit: totalMenit % 60
+    };
+  });
+}
+
 function perbaruiTanggalDanSholat() {
   const elTanggal = document.getElementById("tanggal-lengkap");
   const elSholat = document.getElementById("sholat-berikutnya");
@@ -245,13 +313,13 @@ function perbaruiTanggalDanSholat() {
   const tglHijriah = ambilTanggalHijriah(sekarang);
   elTanggal.textContent = `${tglMasehi} / ${tglHijriah}`;
 
-  const jadwalKediri = [
-    { nama: "Subuh", jam: 3, menit: 40 },
-    { nama: "Dzuhur", jam: 11, menit: 18 },
-    { nama: "Ashar", jam: 14, menit: 42 },
-    { nama: "Maghrib", jam: 17, menit: 32 },
-    { nama: "Isya", jam: 18, menit: 46 }
-  ];
+  const kunciHari = `${sekarang.getFullYear()}-${sekarang.getMonth()}-${sekarang.getDate()}`;
+  if (kunciHari !== tanggalJadwalTerakhir) {
+    cacheJadwalHariIni = hitungJadwalSholatKediri(sekarang);
+    tanggalJadwalTerakhir = kunciHari;
+  }
+
+  const jadwalKediri = cacheJadwalHariIni;
 
   let berikutnya = null;
   let targetWaktu = null;
@@ -290,8 +358,13 @@ setInterval(perbaruiTanggalDanSholat, 1000);
 // ==========================================
 // 6. FORM PENDAFTARAN -> SIAP HUBUNG KE APLIKASI DATA PONDOK
 // ==========================================
-function kirimDataPendaftaran(event) {
+async function kirimDataPendaftaran(event) {
   event.preventDefault();
+
+  const tombolSubmit = event.target.querySelector('button[type="submit"]');
+  const teksAsliTombol = tombolSubmit.textContent;
+  tombolSubmit.disabled = true;
+  tombolSubmit.textContent = "Mengirim data ke pondok...";
 
   const dataCalonSantri = {
     id_registrasi: "PSB-" + Date.now(),
@@ -308,12 +381,23 @@ function kirimDataPendaftaran(event) {
     status_verifikasi: "Menunggu Verifikasi"
   };
 
-  // Simpan ke antrean lokal (Nanti tinggal sambungkan ke Firebase Firestore koleksi 'calon_santri' di sini)
+  // 1. Simpan cadangan lokal di HP pendaftar
   const antrean = JSON.parse(localStorage.getItem("database_calon_santri") || "[]");
   antrean.push(dataCalonSantri);
   localStorage.setItem("database_calon_santri", JSON.stringify(antrean));
 
-  const nomorAdmin = "6287712151351"; 
+  // 2. Kirim ke Firebase Firestore koleksi 'calon_santri'
+  let tersimpanDiServer = false;
+  try {
+    if (typeof db !== "undefined") {
+      await db.collection("calon_santri").doc(dataCalonSantri.id_registrasi).set(dataCalonSantri);
+      tersimpanDiServer = true;
+    }
+  } catch (error) {
+    console.error("Gagal kirim ke Firestore:", error);
+  }
+
+  const nomorAdmin = "6287712151351";
   const pesanWA = `Assalamu'alaikum Admin PSB *PP Darun Najah Al-Kubro*,
 Saya telah mengisi formulir pendaftaran online:
 
@@ -328,7 +412,15 @@ Saya telah mengisi formulir pendaftaran online:
 
 Mohon informasi proses pemberkasan selanjutnya.`;
 
-  alert("Data pendaftaran berhasil dicatat! Anda akan diarahkan ke WhatsApp panitia.");
+  tombolSubmit.disabled = false;
+  tombolSubmit.textContent = teksAsliTombol;
+
+  if (tersimpanDiServer) {
+    alert("Alhamdulillah, data pendaftaran berhasil masuk ke sistem pondok! Anda akan diarahkan ke WhatsApp panitia.");
+  } else {
+    alert("Data tercatat! Silakan lanjutkan kirim konfirmasi melalui WhatsApp panitia.");
+  }
+
   window.open(`https://wa.me/${nomorAdmin}?text=${encodeURIComponent(pesanWA)}`, "_blank");
   document.getElementById("form-psb").reset();
 }
