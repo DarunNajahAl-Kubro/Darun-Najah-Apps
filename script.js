@@ -395,6 +395,7 @@ async function kirimDataPendaftaran(event) {
     }
   } catch (error) {
     console.error("Gagal kirim ke Firestore:", error);
+    alert("Error Firebase: " + error.message);
   }
 
   const nomorAdmin = "6287712151351";

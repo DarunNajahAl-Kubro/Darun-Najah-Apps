@@ -5,8 +5,8 @@ const NAMA_CACHE = "darun-najah-v2.1.2";
 const DAFTAR_ASET = [
   "./",
   "./index.html",
-  "./style.css?v2.1.2",
-  "./script.js?v2.1.2",
+  "./style.css?v2.1.3",
+  "./script.js?v2.1.3",
   "./manifest.json",
   "./logo.png",
   "./bacaan/istighosah.html",
