@@ -55,58 +55,103 @@
             <!-- Grid 8 Ikon Menu Utama -->
             <section class="menu-grid-section">
                 <div class="menu-grid-8" id="grid-menu-utama">
-                    <!-- 1. Istighosah (Langsung ke file GitHub) -->
+                    <!-- 1. Istighosah -->
                     <a href="bacaan/istighosah.html" class="icon-menu-item">
-                        <div class="icon-box bg-emerald">📿</div>
+                        <div class="icon-box bg-emerald">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="10" r="7" stroke-dasharray="1 3.2"/>
+                                <path d="M12 17v4"/>
+                                <path d="M10 19.5 12 17l2 2.5"/>
+                            </svg>
+                        </div>
                         <span>Istighosah</span>
                     </a>
 
-                    <!-- 2. Tahlil (Langsung ke file GitHub) -->
+                    <!-- 2. Tahlil -->
                     <a href="bacaan/tahlil.html" class="icon-menu-item">
-                        <div class="icon-box bg-teal">🤲</div>
+                        <div class="icon-box bg-teal">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/>
+                                <path d="M19 17V5a2 2 0 0 0-2-2H4"/>
+                            </svg>
+                        </div>
                         <span>Tahlil</span>
                     </a>
 
-                    <!-- 3. Wirid Sholat (Langsung ke file GitHub) -->
+                    <!-- 3. Wirid Sholat -->
                     <a href="bacaan/wirid.html" class="icon-menu-item">
-                        <div class="icon-box bg-amber">🕌</div>
+                        <div class="icon-box bg-amber">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 21h18"/>
+                                <path d="M5 21V11l7-7 7 7v10"/>
+                                <path d="M9 21v-5a3 3 0 0 1 6 0v5"/>
+                            </svg>
+                        </div>
                         <span>Wirid Sholat</span>
                     </a>
 
-                    <!-- 4. Amalan Jum'at (Buka daftar 5 surah di folder quran/) -->
+                    <!-- 4. Amalan Jum'at -->
                     <button type="button" class="icon-menu-item" onclick="bukaSubMenu('jumat')">
-                        <div class="icon-box bg-green">📖</div>
+                        <div class="icon-box bg-green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                            </svg>
+                        </div>
                         <span>Amalan Jum'at</span>
                     </button>
 
-                    <!-- 5. Maulid (Langsung ke maulid/ad-diba.html) -->
+                    <!-- 5. Maulid Diba' -->
                     <a href="maulid/ad-diba.html" class="icon-menu-item">
-                        <div class="icon-box bg-rose">📗</div>
+                        <div class="icon-box bg-rose">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                                <path d="M12 7l1.1 2.2 2.4.4-1.7 1.7.4 2.4L12 12.5l-2.2 1.2.4-2.4-1.7-1.7 2.4-.4z"/>
+                            </svg>
+                        </div>
                         <span>Maulid Diba'</span>
                     </a>
 
-                    <!-- 6. Pidato (Buka daftar 4 bahasa di folder pidato/) -->
+                    <!-- 6. Pidato -->
                     <button type="button" class="icon-menu-item" onclick="bukaSubMenu('pidato')">
-                        <div class="icon-box bg-blue">🎙️</div>
+                        <div class="icon-box bg-blue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="22"/>
+                            </svg>
+                        </div>
                         <span>Pidato</span>
                     </button>
 
-                    <!-- 7. Teks Bilal (Buka daftar 3 bilal di folder bilal/) -->
+                    <!-- 7. Teks Bilal -->
                     <button type="button" class="icon-menu-item" onclick="bukaSubMenu('bilal')">
-                        <div class="icon-box bg-indigo">📢</div>
+                        <div class="icon-box bg-indigo">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m3 11 18-5v12L3 14v-3z"/>
+                                <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+                            </svg>
+                        </div>
                         <span>Teks Bilal</span>
                     </button>
 
-                    <!-- 8. Mode Gelap (Sinkron dengan semua halaman bacaan) -->
+                    <!-- 8. Mode Gelap -->
                     <button type="button" id="TombolTema" class="icon-menu-item">
-                        <div class="icon-box bg-slate">🌓</div>
+                        <div class="icon-box bg-slate" id="ikonTema">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                            </svg>
+                        </div>
                         <span id="teksTema">Mode Gelap</span>
                     </button>
                 </div>
 
                 <!-- Kolom Pencarian di Bawah Menu -->
                 <div class="search-wrapper">
-                    <span class="search-icon">🔍</span>
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
                     <input type="search" id="kolomCari" placeholder="Cari wirid, surat, maulid, pidato, atau Bilal...">
                 </div>
 
@@ -192,7 +237,7 @@
                     Pondok Pesantren Darun Najah Al-Kubro merupakan lembaga pendidikan Islam yang berlokasi di Tegalsari, Kecamatan Semen, Kabupaten Kediri, Jawa Timur. Pesantren ini hadir sebagai pusat pembinaan keilmuan dan akhlak yang memadukan tradisi kajian kitab kuning khas pesantren salaf dengan sistem pendidikan formal yang terstruktur.
                     </p>
                     <p class="profil-teks">
-                    Sejak awal dirintis, Darun Najah Al-Kubro berkomitmen mencetak generasi santri yang <em>tafaqquh fiddin</em>, berakhlakul karimah, serta siap berkhidmat di tengah masyarakat tanpa meninggalkan nilai-nilai luhur kepesantrenan.
+                    Sejak awal dirintis, Darun Najah Al-Kubro berkomitmen Mencetak santri yang berwawasan agama, berkualitas, berakhlakul karimah, dan berkepribadian ahlus sunnah wal jama'ah
                     </p>
                     <p class="profil-teks">
                     Selain menjadi rumah belajar bagi para santri mukim maupun non-mukim, pesantren ini juga aktif menghidupkan tradisi amaliyah kemasyarakatan, seperti majelis istighosah rutin dan pengajian bersama sebagai sarana mempererat silaturahmi antara pesantren, alumni, dan warga sekitar.
@@ -202,14 +247,27 @@
                 <!-- 2. VISI & MISI -->
                 <div class="blok-bacaan">
                     <span class="petunjuk">Visi & Misi</span>
-                    <p class="profil-kutipan">
-                    "Terwujudnya generasi santri yang berilmu amaliyah, beramal ilmiyah, berakhlakul karimah, dan berhaluan Ahlussunnah wal Jama'ah."
-                    </p>
-                    <ul class="clean-bullet profil-list">
-                        <li>Menyelenggarakan pengajian kitab kuning dan pendalaman ilmu syariat secara berjenjang.</li>
-                        <li>Mengintegrasikan pendidikan kepesantrenan salaf dengan pendidikan formal yang adaptif.</li>
-                        <li>Membiasakan amaliyah dzikir, istighosah, dan khidmah kemasyarakatan.</li>
-                    </ul>
+                    <div class="profil-list">
+                        <div class="profil-item">
+                            <strong>VISI</strong>
+                            <span>Mencetak santri yang berwawasan agama, berkualitas, berakhlakul karimah, dan berkepribadian ahlus sunnah wal jama'ah</span>
+                        </div>
+                        <div class="profil-item">
+                            <strong>MISI</strong>
+                            <div class="profil-kutipan">
+                                <span>
+                                    1. Menyelenggarakan Pendidikan Diniyah.<br>
+                                    2. Mengembangkan kemampuan santri dalam menghafal Al-Qur'an dan Hadist.<br>
+                                    3. Mengintegrasikan kurikulum pendidikan umum yang unggul.<br>
+                                    4. Melaksanakan pelatihan keterampilan (Life Skill).<br>
+                                    5. Menciptakan lingkungan pesantren yang kondusif dan Islami.<br>
+                                    6. Membiasakan santri untuk mengamalkan adab islami sehari-hari.<br>
+                                    7. Menanamkan pemahaman Aswaja yang tawasut, tawazun, dan tasamuh.<br>
+                                    8. Mendidik santri agar memiliki ukhuwah islamiyah dan cinta tanah air.
+                                </span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- 3. PENGASUH & PENGURUS -->

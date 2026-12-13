@@ -221,18 +221,32 @@ body.gelap .brand-title {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 23px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
 }
 
-.bg-emerald { background: #e6f6ee; }
-.bg-teal    { background: #e0f5f3; }
-.bg-amber   { background: #fef3c7; }
-.bg-green   { background: #dcfce7; }
-.bg-rose    { background: #ffe4e6; }
-.bg-blue    { background: #e0f2fe; }
-.bg-indigo  { background: #e0e7ff; }
-.bg-slate   { background: #f1f5f9; }
+.icon-box svg {
+  width: 23px;
+  height: 23px;
+}
+
+.bg-emerald { background: #e6f6ee; color: #145335; }
+.bg-teal    { background: #e0f5f3; color: #0f766e; }
+.bg-amber   { background: #fef3c7; color: #b45309; }
+.bg-green   { background: #dcfce7; color: #15803d; }
+.bg-rose    { background: #ffe4e6; color: #be123c; }
+.bg-blue    { background: #e0f2fe; color: #0369a1; }
+.bg-indigo  { background: #e0e7ff; color: #4338ca; }
+.bg-slate   { background: #f1f5f9; color: #334155; }
+
+/* Penyesuaian warna kotak ikon saat Mode Gelap aktif */
+body.gelap .bg-emerald { background: #163326; color: #34d399; }
+body.gelap .bg-teal    { background: #153231; color: #2dd4bf; }
+body.gelap .bg-amber   { background: #332714; color: #fbbf24; }
+body.gelap .bg-green   { background: #163320; color: #4ade80; }
+body.gelap .bg-rose    { background: #351820; color: #fb7185; }
+body.gelap .bg-blue    { background: #152b3c; color: #38bdf8; }
+body.gelap .bg-indigo  { background: #1e223d; color: #818cf8; }
+body.gelap .bg-slate   { background: #222b27; color: #cbd5e1; }
 
 .icon-menu-item span {
   font-size: 11.5px;
