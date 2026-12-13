@@ -481,6 +481,125 @@ if (tombolPerbesar) {
     }
   });
 }
+
+// 7B Tombol Sembunyikan Latin & Tasbih Digital
+const wadahAlatBaca = document.querySelector(".alat-baca");
+const adaKontenBacaan = 
+  wadahAlatBaca || semuaTeksArab.length > 0 || semuaTeksArab1.length > 0;
+
+if (wadahAlatBaca) {
+  const tombolTerjemah = document.createElement("button");
+  tombolTerjemah.type = "button";
+
+  function perbaruiStatusTerjemah(sembunyi) {
+    document.body.classList.toggle("sembunyi-terjemah", sembunyi);
+    tombolTerjemah.textContent = sembunyi ? "Tampilkan Arti" : "Arab Saja";
+    tombolTerjemah.classList.toggle("aktif-toggle", sembunyi);
+  }
+
+  const statusAwalSembunyi =
+    localStorage.getItem("sembunyiTerjemahDarunNajah") === "ya";
+  perbaruiStatusTerjemah(statusAwalSembunyi);
+
+  tombolTerjemah.addEventListener("click", () => {
+    const sembunyiSekarang = !document.body.classList.contains("sembunyi-terjemah");
+    perbaruiStatusTerjemah(sembunyiSekarang);
+    localStorage.setItem(
+      "sembunyiTerjemahDarunNajah",
+      sembunyiSekarang ? "ya" : "tidak"
+    );
+  });
+
+  wadahAlatBaca.appendChild(tombolTerjemah);
+}
+
+if (adaKontenBacaan) {
+  let hitunganTasbih =
+    parseInt(localStorage.getItem("hitunganTasbihDarunNajah"), 10) || 0;
+  let targetTasbih =
+    parseInt(localStorage.getItem("targetTasbihDarunNajah"), 10) || 100;
+  
+  const fabTasbih = document.createElement("button");
+  fabTasbih.type = "button";
+  fabTasbih.className = "tasbih-fab";
+  fabTasbih.innerHTML = `📿 Tasbih (<span id="fab-angka">${hitunganTasbih}</span>)`;
+
+  const panelTasbih = document.createElement("div");
+  panelTasbih.className = "tasbih-panel";
+  panelTasbih.hidden = true;
+  panelTasbih.innerHTML = `
+    <div class="tasbih-header">
+      <span>Tasbih Digital</span>
+      <button type="button" class="tasbih-tutup" id="tutupTasbih" title="Perkecil">✕</button>
+    </div>
+    <div class="tasbih-angka" id="layarAngkaTasbih">${hitunganTasbih}</div>
+    <div class="tasbih-target" id="layarTargetTasbih">Target: ${targetTasbih === 0 ? "Bebas" : targetTasbih + "x"}</div>
+    <button type="button" class="tasbih-btn-hitung" id="btnTambahTasbih">+1 Dzikir</button>
+    <div class="tasbih-footer">
+      <button type="button" id="btnGantiTarget">Target: ${targetTasbih === 0 ? "∞" : targetTasbih}</button>
+      <button type="button" id="btnResetTasbih">Reset</button>
+    </div>
+  `;
+
+  document.body.appendChild(fabTasbih);
+  document.body.appendChild(panelTasbih);
+
+  const fabAngka = document.getElementById("fab-angka");
+  const layarAngka = document.getElementById("layarAngkaTasbih");
+  const layarTarget = document.getElementById("layarTargetTasbih");
+  const btnGantiTarget = document.getElementById("btnGantiTarget");
+
+  function simpanDanRenderTasbih() {
+    fabAngka.textContent = hitunganTasbih;
+    layarAngka.textContent = hitunganTasbih;
+    layarTarget.textContent =
+      targetTasbih === 0
+        ? "Target: Bebas"
+        : `Target: ${hitunganTasbih} / ${targetTasbih}`;
+    btnGantiTarget.textContent = `Target: ${targetTasbih === 0 ? "∞" : targetTasbih}`;
+    localStorage.setItem("hitunganTasbihDarunNajah", hitunganTasbih);
+    localStorage.setItem("targetTasbihDarunNajah", targetTasbih);
+  }
+
+  fabTasbih.addEventListener("click", () => {
+    fabTasbih.hidden = true;
+    panelTasbih.hidden = false;
+  });
+
+  document.getElementById("tutupTasbih").addEventListener("click", () => {
+    panelTasbih.hidden = true;
+    fabTasbih.hidden = false;
+  });
+
+  document.getElementById("btnTambahTasbih").addEventListener("click", () => {
+    hitunganTasbih += 1;
+    simpanDanRenderTasbih();
+
+    if (navigator.vibrate) {
+      if (targetTasbih > 0 && hitunganTasbih === targetTasbih) {
+        navigator.vibrate([70, 50, 70]);
+      } else {
+        navigator.vibrate(25);
+      }
+    }
+  });
+
+  btnGantiTarget.addEventListener("click", () => {
+    if (targetTasbih === 33) targetTasbih = 100;
+    else if (targetTasbih === 100) targetTasbih = 0;
+    else targetTasbih = 33;
+    simpanDanRenderTasbih();
+  });
+
+  document.getElementById("btnResetTasbih").addEventListener("click", () => {
+    if (hitunganTasbih === 0) return;
+    hitunganTasbih = 0;
+    simpanDanRenderTasbih();
+  });
+}
+
+
+
 // ==========================================
 // 8. REGISTRASI SERVICE WORKER (MODE OFFLINE)
 // ==========================================
