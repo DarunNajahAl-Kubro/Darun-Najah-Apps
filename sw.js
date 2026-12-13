@@ -1,12 +1,12 @@
 // GANTI SEMUA VERSI FILE SEBELUM DI UP
-const NAMA_CACHE = "darun-najah-v3.1.5";
+const NAMA_CACHE = "darun-najah-v3.2.6";
 
 // Daftar seluruh file inti dan bacaan yang wajib tersimpan offline
 const DAFTAR_ASET = [
   "./",
   "./index.html",
-  "./style.css?v3.1.5",
-  "./script.js?v3.1.5",
+  "./style.css?v3.2.6",
+  "./script.js?v3.2.6",
   "./manifest.json",
   "./logo.png",
   "./bacaan/istighosah.html",
