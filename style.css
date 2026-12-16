@@ -712,6 +712,11 @@ main {
   color: var(--muted);
   margin-top: 6px;
 }
+
+body.gelap .teks-latin,
+body.gelap .judul-bacaan span {
+  color: #34d399;
+}
 /* ==========================================
    6. KOMPONEN HALAMAN PROFIL PONDOK
 ========================================== */
@@ -927,4 +932,147 @@ body.gelap .tasbih-hint {
   font-size: 0.74rem;
   font-weight: 600;
   cursor: pointer;
+}
+
+/* ==========================================
+   8. DAFTAR ISI & NAVIGASI HALAMAN BERURUTAN (MAULID)
+========================================== */
+.hero-diba {
+  background: var(--primary);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.hero-diba h1 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.hero-diba p {
+  font-size: 0.82rem;
+  color: #d1fae5;
+  margin-bottom: 14px;
+}
+
+.btn-mulai-baca {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 16px;
+  background: #ffffff;
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.88rem;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.daftar-bab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bab-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+
+.bab-item:active {
+  transform: scale(0.98);
+}
+
+.bab-nomor {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body.gelap .bab-nomor {
+  color: #34d399;
+}
+
+.bab-info {
+  flex: 1;
+}
+
+.bab-info strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.bab-info span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.bab-panah {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Navigasi Bawah Antar Halaman Bacaan */
+.nav-bacaan-bawah {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.nav-btn-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 12px;
+  border-radius: 11px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
+
+.nav-btn-page.utama {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.nav-btn-page.disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.petunjuk-geser {
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-top: 10px;
 }

@@ -1,3 +1,8 @@
+// Ganti APP Version sebelum UP
+const APP_VERSION = "4.3.1";
+const elversi = document.getElementById("versi-app");
+if (elversi) elversi.textContent = `Apps Version : ${APP_VERSION}`;
+
 // ==========================================
 // 1. PENGATURAN MODE GELAP (SINKRON BERANDA & HALAMAN BACAAN)
 // ==========================================
@@ -492,9 +497,9 @@ if (tombolPerbesar) {
 // 7B Tombol Sembunyikan Latin & Tasbih Digital
 const wadahAlatBaca = document.querySelector(".alat-baca");
 const adaKontenBacaan = 
-  wadahAlatBaca || semuaTeksArab.length > 0 || semuaTeksArab1.length > 0;
+  semuaTeksArab.length > 0 || semuaTeksArab1.length > 0;
 
-if (wadahAlatBaca) {
+if (wadahAlatBaca && adaKontenBacaan) {
   const tombolTerjemah = document.createElement("button");
   tombolTerjemah.type = "button";
 
@@ -523,8 +528,9 @@ if (wadahAlatBaca) {
 if (adaKontenBacaan) {
   let hitunganTasbih =
     parseInt(localStorage.getItem("hitunganTasbihDarunNajah"), 10) || 0;
-  let targetTasbih =
-    parseInt(localStorage.getItem("targetTasbihDarunNajah"), 10) || 100;
+
+  const simpanTarget = localStorage.getItem("targetTasbihDarunNajah");
+  let targetTasbih = simpanTarget !== null ? parseInt(simpanTarget, 10) : 100;
   
   const fabTasbih = document.createElement("button");
   fabTasbih.type = "button";
@@ -614,9 +620,49 @@ if (adaKontenBacaan) {
 // ==========================================
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
+    const tagScript = document.querySelector('script[src*="script.js"]');
+    const roolUrl = tagScript ? new URL(".", tagScript.src).href : "./";
     navigator.serviceWorker
-      .register("./sw.js")
+      .register(roolUrl + "sw.js")
       .then(() => console.log("Mode offline Darun Najah aktif."))
       .catch((err) => console.error("Gagal memuat Service Worker:", err));
   });
+}
+
+// ==========================================
+// 9. GESTURE USAP (SWIPE) PINDAH HALAMAN BACAAN
+// ==========================================
+const tombolPrevHalaman = document.getElementById("nav-prev");
+const tombolNextHalaman = document.getElementById("nav-next");
+
+if (tombolPrevHalaman || tombolNextHalaman) {
+  let sentuhMulaiX = 0;
+  let sentuhMulaiY = 0;
+
+  document.addEventListener(
+    "touchstart",
+    (e) => {
+      sentuhMulaiX = e.changedTouches[0].screenX;
+      sentuhMulaiY = e.changedTouches[0].screenY;
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    "touchend",
+    (e) => {
+      const selisihX = e.changedTouches[0].screenX - sentuhMulaiX;
+      const selisihY = e.changedTouches[0].screenY - sentuhMulaiY;
+
+      // Pastikan gerakan dominan mendatar (> 95px) agar tidak bentrok dengan scroll
+      if (Math.abs(selisihX) > 95 && Math.abs(selisihY) < 45) {
+        if (selisihX > 0 && tombolNextHalaman && !tombolNextHalaman.classList.contains("disabled")) {
+          window.location.href = tombolNextHalaman.href;
+        } else if (selisihX < 0 && tombolPrevHalaman && !tombolPrevHalaman.classList.contains("disabled")) {
+          window.location.href = tombolPrevHalaman.href;
+        }
+      }
+    },
+    { passive: true }
+  );
 }
