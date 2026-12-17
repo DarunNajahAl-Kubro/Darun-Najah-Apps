@@ -1,5 +1,5 @@
 // Ganti APP Version sebelum UP
-const APP_VERSION = "4.3.3";
+const APP_VERSION = "4.3.4";
 const elversi = document.getElementById("versi-app");
 if (elversi) elversi.textContent = `Apps Version : ${APP_VERSION}`;
 
